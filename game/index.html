@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>HELIOFALL</title>
+<link rel="stylesheet" href="./styles/hud.css" />
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+  <div id="vignette"></div>
+  <div id="grain"></div>
+
+  <div id="hud">
+
+    <section class="cluster tl" id="c-ident">
+      <div class="panel ident">
+        <div class="brandline">
+          <div class="brand">HELIO<span>FALL</span></div>
+          <div class="daytag" id="daytag">DAY 5</div>
+        </div>
+        <div class="shipname"><b>SS KESTREL</b><span>DEEP SALVAGE HAULER · 9 CREW</span></div>
+        <div class="clockline">
+          <span class="k">SHIP-TIME</span><span class="v" id="shiptime">06:18</span>
+          <span class="sep"></span>
+          <span class="k">KARTHA REACH</span>
+        </div>
+        <div class="collapse">
+          <div class="collapse-top"><span>COLLAPSE</span><span id="collapse-state">UNSTABLE</span></div>
+          <div class="clock" id="countdown">02:58</div>
+          <div class="bar danger"><i id="collapse-bar" style="width:62%"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cluster tr" id="c-map">
+      <div class="panel mapbox">
+        <div class="ph"><span>KARTHA REACH</span><span class="tag">GALAXY MAP</span></div>
+        <svg id="map" viewBox="0 0 272 168" aria-label="Galaxy map">
+          <g id="map-rings"></g>
+          <g id="map-nodes"></g>
+        </svg>
+        <div class="maplegend">
+          <span><i class="dot cur"></i>KESTREL</span>
+          <span><i class="dot done"></i>STRIPPED</span>
+          <span><i class="dot open"></i>OPEN</span>
+          <span><i class="dot relic"></i>RELIC</span>
+        </div>
+      </div>
+      <div class="panel targets">
+        <div class="ph"><span>SITES WORTH REACHING</span><span class="tag">FUEL / CLOCK</span></div>
+        <ul id="targets"></ul>
+      </div>
+    </section>
+
+    <section class="cluster bl" id="c-ship">
+      <div class="panel shipbox">
+        <div class="ph"><span>SHIP SYSTEMS</span><span class="tag">SS KESTREL</span></div>
+        <div class="gauge">
+          <div class="gauge-top"><span class="gname">FUEL</span><span class="gval"><b id="fuel-val">54</b><em>/100</em></span></div>
+          <div class="bar fuel"><i id="fuel-bar" style="width:54%"></i></div>
+        </div>
+        <div class="gauge">
+          <div class="gauge-top"><span class="gname">HULL</span><span class="gval"><b id="hull-val">82</b><em>%</em></span></div>
+          <div class="bar hull"><i id="hull-bar" style="width:82%"></i></div>
+        </div>
+        <div class="shieldrow">
+          <span class="sk">SHIELD</span>
+          <span class="sv" id="shield-val">STANDBY</span>
+          <span class="shint">SHIFT · 8 FUEL/S · EATS CORONA</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cluster bc" id="c-center">
+      <div class="panel logbox" id="logbox">
+        <div class="ph"><span>SHIP'S LOG — WHAT WE FOUND</span><span class="tag" id="log-count">06:18</span></div>
+        <ul id="log"></ul>
+      </div>
+
+      <div class="decision hidden" id="decision">
+        <div class="dec-head">
+          <span class="dh-l">ROUTE · <b id="dec-target">VESK WELL</b></span>
+          <span class="dh-r">DECIDE <b>1</b> / <b>2</b> · CLOCK <span id="dec-clock">02:51</span></span>
+        </div>
+        <button class="opt" id="opt-1">
+          <span class="key">1</span>
+          <span class="opt-body">
+            <span class="opt-title">BURN <b>14</b> FUEL — DIRECT TO VESK</span>
+            <span class="opt-sub">straight run · arrives early · no heat</span>
+          </span>
+          <span class="opt-cost"><b>−14 FUEL</b><em>−38s CLOCK</em></span>
+        </button>
+        <button class="opt well" id="opt-2">
+          <span class="key">2</span>
+          <span class="opt-body">
+            <span class="opt-title">RIDE THE WELL — 0 FUEL, +40s, SKIM THE CORONA</span>
+            <span class="opt-sub">free slingshot · slow · hull takes the heat</span>
+          </span>
+          <span class="opt-cost"><b>0 FUEL</b><em>+40s · HULL RISK</em></span>
+        </button>
+      </div>
+
+      <div class="boarding hidden" id="boarding">
+        <div class="ph"><span>BOARDING · SS MORDANT WAKE</span><span class="tag">HOLD BREACHED</span></div>
+        <ul class="loot">
+          <li class="done"><span class="lk">HOLD</span><span class="lv">+100 SALVAGE — STRIPPED TO THE RIBS</span></li>
+          <li class="done relic"><span class="lk">RELIC</span><span class="lv">THE HELIO CHART — RECOVERED</span></li>
+        </ul>
+        <div class="board-foot"><span>18 / 18 DERELICTS BOARDED</span><span>F · CAST OFF</span></div>
+      </div>
+    </section>
+
+    <section class="cluster br" id="c-res">
+      <div class="panel resbox">
+        <div class="ph"><span>SALVAGE ACCOUNT</span><span class="tag">RUN 04</span></div>
+        <div class="salv"><b id="salvage">2,180</b><span>UNITS</span></div>
+        <div class="res-grid">
+          <div><span>SITES</span><b id="sites">38/42</b></div>
+          <div><span>RELICS</span><b id="relics">6</b></div>
+          <div><span>SCORE</span><b id="score">31,400</b></div>
+          <div><span>BEST</span><b id="best">35,900</b></div>
+        </div>
+        <div class="keys">TAB ROUTE · E SCAN·2F · F BOARD·4F · SHIFT·8F · L LEDGER</div>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="banner" class="hidden">
+    <div class="banner-kicker">DERELICT 18 · SS MORDANT WAKE · HOLD 3</div>
+    <div class="banner-title">RELIC FOUND<span class="dash">—</span><b>THE HELIO CHART</b></div>
+    <div class="banner-sub">A pre-collapse starchart. It still points somewhere.</div>
+  </div>
+
+  <div id="ledger" class="overlay hidden">
+    <div class="ledger-inner">
+      <div class="ledger-top">
+        <div>
+          <div class="eyebrow">STAR LEDGER · VERIFIED RUN 04</div>
+          <h1>NINE SYSTEMS.<br /><span>EVERY NUMBER EARNED.</span></h1>
+        </div>
+        <div class="ledger-stamp">
+          <div>DAY 5 · 06:18 SHIP-TIME</div>
+          <div>SS KESTREL · KARTHA REACH</div>
+          <div class="stamp">CORONA SKIMMED · HULL HELD</div>
+        </div>
+      </div>
+      <div class="hero" id="ledger-hero"></div>
+      <div class="ledger-tablewrap">
+        <table id="ledger-table"><thead></thead><tbody></tbody></table>
+      </div>
+      <div class="ledger-foot" id="ledger-foot"></div>
+    </div>
+  </div>
+
+  <div id="boot">
+    <div class="boot-mark">◈</div>
+    <div class="boot-title">HELIOFALL</div>
+    <div class="boot-sub">FUEL THE BURN OR RIDE THE WELL</div>
+    <div class="boot-bar"><i></i></div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
